@@ -45,6 +45,8 @@ In general terms, the configuration only needs:
 
 The authentication flow uses **OAuth 2.1**, so the client redirects us to the browser to complete authorization.
 
+Companies can require the **corporate connector**: a connector configured in the organization's AI account with a client ID and secret loaded in Pyplan. In that case, the connector needs those credentials. See [Corporate connector](./corporate-connector.md).
+
 ## Authentication Flow
 
 Pyplan MCP uses an OAuth 2.1 flow integrated with the Pyplan session. During the authorization process, the client redirects the user to the Pyplan login flow and then returns to the MCP client once access is granted.
@@ -56,6 +58,8 @@ From the user perspective, the steps are simple:
 3. We sign in to our Pyplan instance if necessary.
 4. We grant access to the MCP client.
 5. The MCP session is created and the server becomes available in the chat.
+
+Companies that require the corporate connector appear disabled on the authorization screen when the connection does not use it.
 
 :::tip
 If the session expires or the underlying Pyplan token becomes invalid, the MCP server may request a new authentication flow. In that case, we reconnect the server and authorize it again.
@@ -98,6 +102,8 @@ List the companies the authenticated user can work in, and indicate which one is
 Set the default company for the session. This changes the company used by `list_applications` and `open_application` when no `company_id` is provided, and the choice is remembered across sessions. It does not close any application already open — those keep their own company and remain valid through their `instance_id`.
 
 To work in another company for a single operation without changing the default, pass `company_id` directly to the discovery tools instead of switching.
+
+If the target company requires the [corporate connector](./corporate-connector.md) and the connection does not use it, the switch returns an error; the same applies to a `company_id` of that company passed to the discovery tools.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
