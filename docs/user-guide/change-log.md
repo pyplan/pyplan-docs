@@ -10,6 +10,26 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.5 - 2026-11-30
+- Updates
+  - **Enable HtmlVisualization to use standardized HTML interface components.**
+  - **Reset custom view when editing an interface to reflect structural changes.**
+  - **Preserve the last modified date when compressing, decompressing, uploading, or downloading files and folders.**
+  - **Introduce a native guided tour feature in HTML interfaces with a button next to the title.**
+  - **Create a new default role: Creator with Public Access without editing applications in Public.**
+  - Reserve a section in HTML tables for custom buttons without misaligning existing buttons.
+  - Expand documentation display for nodes in HTML interfaces for better readability.
+  - Add execution timestamp to nodes for auditing purposes.
+  - Block editing names and any state changes if the version is in use.
+  - Navigate to the default interface when clicking on the current instance in the home.
+- Fixed Issues
+  - **Fixed an issue where loading forms in apps with many forms in SQLite/Postgres was slow.**
+  - Fixed an issue where the original modification date of files was lost when unarchiving a version.
+  - Fixed an error that occurred when attempting to 'Save as' from a closed version.
+  - Fixed an issue where sorting in the HTML table failed in some cases with grouped dimensions on the left.
+  - Fixed an issue where the node description was shown instead of the base app translation when no user language translation was available.
+  - Minor fixes.
+
 ### Version 3.24.4 - 2026-11-07
 - Updates
   - **Implement caching for HTML interfaces to reduce full reloads when switching between them.**
