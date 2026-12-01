@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 title: MCP Privacy Policy
 sidebar_label: Privacy
 description: Privacy policy for the Pyplan Model Context Protocol (MCP) connector.
