@@ -10,6 +10,15 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.6 - 2026-12-07
+- Updates
+  - **Require corporate OAuth client connector for MCP by company and client manager.**
+- Fixed Issues
+  - Fixed a bug where the 'Next' button remained disabled when editing scheduled tasks, despite it not being intended.
+  - Fixed a 500 error when importing Excel into HTML Interface tables due to the API attempting to delete a temporary file that had already been removed.
+  - Fixed an issue where the from_dataframe form failed to open with a 'not in index' error when missing the source_dataframe_id_column.
+  - Minor fixes.
+
 ### Version 3.24.5 - 2026-11-30
 - Updates
   - **Enable HtmlVisualization to use standardized HTML interface components.**
