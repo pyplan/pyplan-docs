@@ -65,6 +65,12 @@ A role is a collection of permissions assigned to a user within the platform. Ro
 
 Roles are created by accessing the **Add role** option in the top menu. Select the company to which the role will belong, define the name, and choose one of the templates that has a set of default permissions configured. Permissions can then be modified in the **Permissions by role** option.
 
+Besides the base templates (**Viewer**, **Explorer** and **Creator**), we can start from a variant that also gives access to the **Public** folder:
+
+- **Creator with Public Access**: the **Creator** permissions, plus adding, modifying and deleting files in Public and saving changes to Public applications.
+- **Creator with Public Read-only Apps**: the same as **Creator with Public Access**, except that it cannot save changes to Public applications.
+- **Explorer with Public Access** and **Viewer with Public Access**: the permissions of the base role, plus creating folders, copying files and folders, and creating and uploading files in Public. These roles cannot rename or delete files in Public.
+
 ![Roles Create](./img/security-options/roles_create.png)
 
 ## Permissions by Role
