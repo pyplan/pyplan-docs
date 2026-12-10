@@ -10,6 +10,14 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.7 - 2026-12-10
+- Updates
+  - Add new Viewer with Public Access and Explorer with Public access roles.
+- Fixed Issues
+  - Fixed an issue where the MFA gate blocked SSO SAML login and password reset requests, causing users to experience a verification loop.
+  - Fixed an issue where the UI did not wait for the application to fully open, resulting in a blank view being displayed.
+  - Minor fixes.
+
 ### Version 3.24.6 - 2026-12-07
 - Updates
   - **Require corporate OAuth client connector for MCP by company and client manager.**
