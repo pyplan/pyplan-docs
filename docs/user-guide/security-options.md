@@ -98,6 +98,7 @@ The **Permissions by role** option lets you modify which actions each role can p
 | **Interfaces** | View interfaces | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | | Add, modify, or delete interfaces | ✓ | ✓ | ✓ | ✓ | ✓ | | | ✓ |
 | | Set interface permissions | ✓ | ✓ | | | | | | ✓ |
+| | Delete form data | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | **File Manager** | View File Manager | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | | Add/modify/delete files (private) | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | | Add/modify/delete files (Public) | ✓ | ✓ | ✓ | | | | | ✓ |
