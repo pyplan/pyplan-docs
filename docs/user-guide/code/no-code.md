@@ -53,6 +53,21 @@ Pyplan then opens the **Form settings** window to configure how the form will be
 | **From DataFrame** | When checked, the form can be initialized from an existing DataFrame's structure. |
 | **Track data history** | When checked (the default for new forms), every confirmed change is recorded with its user, date, source and previous value. See [Data History](../interfaces/data-history.md). |
 
+#### Deleting the form data
+
+When we need to start a form over, the **Delete form data** option of the component's options menu (the three dots of the Form, in an interface or in the node result) removes **every row of the form's table** in one step. It removes the rows that filters hide and the rows on other pages too, not only the ones we see. Pyplan asks for confirmation first and shows how many rows will be removed.
+
+The option is available only when the form has **Allow remove rows** enabled and our role has the **Delete form data** permission (see [Permissions by Role](../security-options.md#permissions-by-role)). It is disabled when the form is already empty, when we cannot edit its data, or when the application version is closed or archived.
+
+What happens next depends on how the form saves its changes:
+
+- If changes are confirmed manually, the rows disappear from the form but stay in the database until we select **Confirm**. Until then, **Cancel** brings every row back.
+- If the form confirms every change automatically, the rows are deleted from the database as soon as we confirm the dialog.
+
+:::warning
+Once confirmed, deleting the form data cannot be undone. If another form uses the same table, it loses the same rows. With **Track data history** enabled, every removed row is recorded in the history.
+:::
+
 ### Cube Input
 
 A Cube input node lets us enter a single value for every combination of a set of dimensions (indexes). When we create or edit a Cube input, Pyplan opens the Cube settings dialog:
