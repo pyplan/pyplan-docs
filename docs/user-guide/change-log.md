@@ -10,6 +10,11 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.8 - 2026-12-11
+- Fixed Issues
+  - Fixed an issue where a new version retained the original creator and creation date if the app was closed before the save operation completed.
+  - Minor fixes.
+
 ### Version 3.24.7 - 2026-12-10
 - Updates
   - Add new Viewer with Public Access and Explorer with Public access roles.
