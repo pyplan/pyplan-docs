@@ -8,9 +8,9 @@ slug: /user-guide/mcp-privacy-policy
 
 # Privacy Policy — Pyplan MCP Connector
 
-**Last updated:** August 18, 2026
+**Last updated:** December 16, 2026
 
-This Privacy Policy explains how Pyplan ("Pyplan", "we", "us") collects, uses, and protects information when you connect a Pyplan tenant to an AI assistant — such as Anthropic's Claude — through the Pyplan Model Context Protocol (MCP) connector (the "Connector").
+This Privacy Policy explains how Pyplan ("Pyplan", "we", "us") collects, uses, and protects information when you connect a Pyplan tenant to an AI assistant — such as Anthropic's Claude or OpenAI's ChatGPT — through the Pyplan Model Context Protocol (MCP) connector (the "Connector").
 
 This policy applies only to the Connector. Your use of the underlying Pyplan platform is governed by the [Pyplan Terms of Service](https://pyplan.com/) and the master privacy policy of the Pyplan deployment you are signed in to.
 
@@ -64,12 +64,12 @@ We do not collect special categories of personal data (such as health or biometr
 
 Data flows as follows:
 
-1. **You → AI assistant.** You type a prompt to the assistant (for example, Claude).
+1. **You → AI assistant.** You type a prompt to the assistant (for example, Claude or ChatGPT).
 2. **AI assistant → Connector.** The assistant calls the Connector using the OAuth token issued for your session.
 3. **Connector → Pyplan tenant.** The Connector calls the Pyplan API, scoped to your user's permissions.
 4. **Pyplan tenant → Connector → AI assistant.** Results are returned to the assistant so it can respond to you.
 
-The AI assistant provider (for example, Anthropic) processes the prompts and the data returned by the Connector under its own privacy policy. Pyplan does not control how the assistant provider stores or uses that data once it leaves the Connector; please review the provider's policy (for Claude: [https://www.anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy)).
+The AI assistant provider (for example, Anthropic or OpenAI) processes the prompts and the data returned by the Connector under its own privacy policy. Pyplan does not control how the assistant provider stores or uses that data once it leaves the Connector; please review the provider's policy (for Claude: [https://www.anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy); for ChatGPT: [https://openai.com/policies/privacy-policy](https://openai.com/policies/privacy-policy)).
 
 ---
 
@@ -102,7 +102,7 @@ Where the EU General Data Protection Regulation applies, Pyplan relies on the fo
 
 Pyplan does not sell personal data. We share data only with:
 
-- **The AI assistant provider** you have chosen to connect (for example, Anthropic), strictly as needed to fulfill the requests you initiate.
+- **The AI assistant provider** you have chosen to connect (for example, Anthropic or OpenAI), strictly as needed to fulfill the requests you initiate.
 - **Cloud infrastructure providers** that host Pyplan and the Connector (such as AWS, Azure, GCP, or OCI), under data processing agreements.
 - **Authorities**, when legally required.
 

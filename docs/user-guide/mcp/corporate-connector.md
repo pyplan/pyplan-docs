@@ -87,6 +87,17 @@ claude mcp add --transport http pyplan https://<pyplan-url>/ai/mcp \
 
 Claude Code asks for the secret, and we add `http://localhost:8765/callback` to the client's redirect URLs.
 
+### ChatGPT
+
+Pyplan is published as a plugin in ChatGPT. The custom OAuth client is set up by an administrator of a ChatGPT **Business** or **Enterprise** workspace, from the Admin Console. The personal setup flow in ChatGPT always registers itself automatically, so it cannot use the corporate connector.
+
+1. In ChatGPT, we open **Admin Console > Plugins > Pyplan** and select **Create from template**.
+2. We enter the MCP server URL of our Pyplan environment (for example, `https://<pyplan-url>/ai/mcp`) and select **Next: Authentication**.
+3. We turn on **Use advanced settings**.
+4. Under **Registration method**, we select **User-Defined OAuth Client**.
+5. ChatGPT shows its callback URL. We add it to the client's redirect URLs in [MCP Clients](#2-mcp-clients).
+6. We enter the client ID and secret from MCP Clients, and then create and publish the instance for the workspace.
+
 ### Microsoft 365 Copilot
 
 The Microsoft 365 administrator adds the MCP server (for example, from Copilot Studio) with **OAuth 2.0** authentication and the **Manual** configuration type:
