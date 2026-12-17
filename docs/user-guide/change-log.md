@@ -10,6 +10,14 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.10 - 2026-12-17
+- Updates
+  - **Implement a spike for the Pyplan home in Claude with a minimal local environment test.**
+  - Add an option to clear or reset form data directly from the form menu.
+- Fixed Issues
+  - **Fixed an issue where saving a version in another application retained the original creator's information instead of the current user.**
+  - Minor fixes.
+
 ### Version 3.24.9 - 2026-12-14
 - Fixed Issues
   - **Fixed an issue where the application displayed the error "filter.current is not a function" when using the Select (N) button in HTML table filters.**
