@@ -21,7 +21,7 @@ Keycloak rejects return URLs whose query string contains a reserved OAuth/OIDC p
 The Client ID keeps the `?code=` form: Keycloak doesn't treat it as a return URL.
 
 :::info
-Pyplan must configure your company with these same URLs. Let the Pyplan team know that your identity provider is Keycloak when you start the integration.
+Pyplan must configure your company with these same URLs (see [Configure the Company in Pyplan](#configure-the-company-in-pyplan)). Let the Pyplan team know that your identity provider is Keycloak when you start the integration.
 :::
 
 # Instructions
@@ -106,6 +106,88 @@ https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml/descriptor
 
 ![SAML 2.0 Identity Provider Metadata](../img/sso/keycloak-realm-endpoints.png)
 
+## Configure the Company in Pyplan
+
+This step is done by the Pyplan team, or by the administrator of a self-hosted installation. Add the **SAML Configuration** preference to the company, as described in [Security Options](/user-guide/security-options#single-sign-on-sso-with-saml), with the following definition:
+
+```json
+{
+  "groups": ["Creator"],
+  "definition": {
+    "service": {
+      "sp": {
+        "idp": {
+          "https://[KEYCLOAK_HOST]/realms/[REALM]": {
+            "single_sign_on_service": {
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST": "https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml",
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect": "https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml"
+            },
+            "single_logout_service": {
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST": "https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml",
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect": "https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml"
+            }
+          }
+        },
+        "name": "[COMPANY_NAME]",
+        "endpoints": {
+          "assertion_consumer_service": [
+            [
+              "https://[DNS_CLUSTER_INGRESS]/api/saml2/acs/[COMPANY_NAME]/",
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+            ]
+          ],
+          "single_logout_service": [
+            [
+              "https://[DNS_CLUSTER_INGRESS]/api/saml2/ls/[COMPANY_NAME]/",
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+            ],
+            [
+              "https://[DNS_CLUSTER_INGRESS]/api/saml2/ls/post/[COMPANY_NAME]/",
+              "urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+            ]
+          ]
+        },
+        "force_authn": false,
+        "allow_unsolicited": true,
+        "name_id_format": ["urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"],
+        "name_id_policy_format": "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress",
+        "name_id_format_allow_create": true,
+        "required_attributes": ["email"],
+        "want_response_signed": false,
+        "want_assertions_signed": true
+      }
+    },
+    "entityid": "https://[DNS_CLUSTER_INGRESS]/api/saml2/metadata/?code=[COMPANY_NAME]",
+    "metadata": {
+      "remote": [
+        {
+          "url": "https://[KEYCLOAK_HOST]/realms/[REALM]/protocol/saml/descriptor"
+        }
+      ]
+    },
+    "xmlsec_binary": "/usr/bin/xmlsec1",
+    "attribute_map_dir": "/data/configs/attributemaps",
+    "allow_unknown_attributes": false
+  },
+  "departments": ["pyplan-default"],
+  "main_department": "pyplan-default"
+}
+```
+
+What differs from other identity providers:
+
+- **endpoints**: the Assertion Consumer Service and Logout Service URLs carry the company code in the path, and they must match the ones in the table at the beginning of this page, trailing `/` included. Pyplan sends this Assertion Consumer Service URL in each sign-in request, and Keycloak compares it with **Valid redirect URIs**.
+- **entityid**: keeps the `?code=` form, the same as the Client ID in Keycloak.
+- **idp**: the key is the realm issuer, `https://[KEYCLOAK_HOST]/realms/[REALM]`, the `entityID` of the identity provider metadata.
+- **metadata**: the **SAML 2.0 Identity Provider Metadata** URL of the realm, or the XML file the customer sent.
+- **want_assertions_signed**: `true`, which requires **Sign assertions** in the client.
+
+:::warning
+A configuration copied from another company keeps the `?code=` URLs in `endpoints`, and Keycloak rejects them. Replace them with the path URLs.
+:::
+
+Set `groups`, `departments` and `main_department` as for any other company. If the company has a custom attribute map, `attribute_map_dir` points to its directory instead, and the Keycloak mappers use the attribute names of that map.
+
 ## Test the Sign-in
 
 Once Pyplan has configured your company, open `https://[DNS_CLUSTER_INGRESS]/saml/[COMPANY_NAME]`. Pyplan redirects you to the Keycloak sign-in page of your realm and, after you sign in, back to Pyplan.
@@ -114,6 +196,6 @@ Once Pyplan has configured your company, open `https://[DNS_CLUSTER_INGRESS]/sam
 
 # Troubleshooting
 
-**Keycloak shows "Invalid redirect uri"** and its log contains `Redirect URI rejected: contains forbidden OIDC parameter 'code'`: the URLs still use `?code=`. Check that the metadata file was downloaded with `url_style=path` and that Pyplan configured your company with the path URLs.
+**Keycloak shows "Invalid redirect uri"** and its log contains `Redirect URI rejected: contains forbidden OIDC parameter 'code'`: the URLs still use `?code=`. Check that the metadata file was downloaded with `url_style=path` and that the `endpoints` of the company's **SAML Configuration** use the path URLs (see [Configure the Company in Pyplan](#configure-the-company-in-pyplan)).
 
 **Keycloak shows "Invalid redirect uri" without that log message**: the Assertion Consumer Service URL in **Valid redirect URIs** doesn't match the one Pyplan sends. Check the host, the company code and the trailing `/`.

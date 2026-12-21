@@ -378,6 +378,10 @@ Key fields:
 - **departments**: Department codes to assign to the user when created.
 - **main_department**: Main department code for resource usage.
 
+:::info
+With Keycloak, the `endpoints` use URLs that carry the company code in the path instead of `?code=`. See the full example in [Keycloak](/technical-docs/sso/keycloak#configure-the-company-in-pyplan).
+:::
+
 ### Role Mapping
 
 To define default roles and departments based on values from Active Directory, add a preference called **Role Mapping**:
