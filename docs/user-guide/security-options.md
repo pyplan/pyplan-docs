@@ -137,7 +137,7 @@ Roles are created by accessing the **Add role** option in the top menu. Select t
 Besides the base templates (**Viewer**, **Explorer** and **Creator**), we can start from a variant that also gives access to the **Public** folder:
 
 - **Creator with Public Access**: the **Creator** permissions, plus adding, modifying and deleting files in Public and saving changes to Public applications.
-- **Creator with Public Read-only Apps**: the same as **Creator with Public Access**, except that it cannot save changes to Public applications.
+- **Creator with Public Read-only Apps**: the same as **Creator with Public Access**, except that it cannot save changes to applications in Public or in Teams, nor create, modify or delete their versions. It can still add, modify and delete files there, fill in forms, and save a copy of an application in its own workspace.
 - **Explorer with Public Access** and **Viewer with Public Access**: the permissions of the base role, plus creating folders, copying files and folders, and creating and uploading files in Public. These roles cannot rename or delete files in Public.
 
 ![Roles Create](./img/security-options/roles_create.png)
@@ -163,6 +163,7 @@ The **Permissions by role** option lets you modify which actions each role can p
 | | View diagram | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | | Save changes in private space | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | | Save changes in Public app | ✓ | ✓ | ✓ | | | | | ✓ |
+| | Save changes in Team app (with Read/Write access to the Team) | ✓ | ✓ | ✓ | ✓ | | | | ✓ |
 | | Set permissions in diagram modules | ✓ | ✓ | | | | | | ✓ |
 | **Interfaces** | View interfaces | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | | Add, modify, or delete interfaces | ✓ | ✓ | ✓ | ✓ | ✓ | | | ✓ |
@@ -214,6 +215,8 @@ From the Team Manager you can view existing teams or add new ones. For each team
 - Which departments have access and with which level: **Read-only** or **Read/Write**.
 
 ![Teams Creation](./img/security-options/teams_creation.png)
+
+Saving changes to an application in a Team folder, which includes creating, modifying and deleting its versions, requires both **Read/Write** access to the Team and the **Can change application in team folder** permission in the user's role. A user with **Read/Write** access whose role lacks that permission, such as **Creator with Public Read-only Apps**, opens the Team's applications in read-only mode, and can still upload files and fill in forms there.
 
 ## Companies
 
