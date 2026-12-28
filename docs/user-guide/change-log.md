@@ -10,6 +10,19 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.11 - 2026-12-28
+- Updates
+  - **Block editing of applications in Teams for the Creator with Public Read-only Apps role.**
+  - Enable ticket creation with a screenshot and send recent errors to Pyplan Support.
+  - Make adding a row to a form instantaneous.
+- Fixed Issues
+  - Fixed an intermittent error that occurred when exporting a table from an interface.
+  - Fixed an issue where items added in an Uploader component were incorrectly placed in the last Uploader.
+  - Fixed a permissions error (403) when documenting nodes, modules, interfaces, and applications with AI.
+  - Fixed the error reporting to indicate the correct line of failure within a function in nodes.
+  - Fixed an issue where copying and pasting a file after canceling a move resulted in the file being moved instead of copied.
+  - Minor fixes.
+
 ### Version 3.24.10 - 2026-12-17
 - Updates
   - **Implement a spike for the Pyplan home in Claude with a minimal local environment test.**
