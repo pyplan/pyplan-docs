@@ -1189,6 +1189,56 @@ Returns a list of all the secret keys the user has access to.
 result = pp.get_my_secret_keys()
 ```
 
+## ai_traces
+
+ai_traces(start_date, end_date, include_content=False, **filters)
+
+### Summary
+Returns the AI traces of the application's company as a pandas DataFrame, with one row per trace. A trace is one run of an agent: one answer to a chat message, or one run of an agent in a process. These are the same traces that the [AI Traces](../ai-management/ai-traces.md) screen lists, so totals match that screen.
+
+The user of the session needs the **View AI traces** permission. The company is always the one of the open application.
+
+### Args
+- **start_date**: (str or date) First day to read, as `YYYY-MM-DD`, in UTC.
+- **end_date**: (str or date) Last day to read, included. A call covers at most 92 days.
+- **include_content**: (bool) Also return what was said in each trace. It is off by default, because it returns the conversations of every user of the company.
+- **filters**: Any of `user_id`, `app_uri`, `agent_code`, `model`, `provider`, `status`, `origin` (`chat` or `workflow`) and `session_id`. All except `app_uri` and `session_id` accept a list of values.
+
+### Returns
+- **pd.DataFrame** with these columns:
+    - `trace_id`, `session_id`, `started_at`, `ended_at`, `duration_seconds`, `status`, `origin`
+    - `user_id`, `user_full_name`, `user_email`
+    - `agent_code`, `workflow_name`, `provider`, `model`
+    - `input_tokens`, `output_tokens`, `total_tokens`, `cached_tokens`, `reasoning_tokens`
+    - `input_tokens_price`, `output_tokens_price`, `cached_tokens_price`, `total_tokens_price` (in USD), `pricing_source`, `billing_attribution`
+    - `tools_count`, `app_uri`, `app_version`
+
+With `include_content=True` it adds:
+- `session_title`: the title of the chat.
+- `question`: the message the user sent in that run.
+- `answer`: the final reply of the agent. Empty if the run stopped or failed before answering.
+- `tools`: a list with the `tool`, `input`, `output`, `error` and `duration_seconds` of each tool the agent called.
+
+Long texts are cut and end with `… [truncated]`.
+
+### Raises
+- **PermissionError**: The user of the session does not have the **View AI traces** permission.
+- **ValueError**: The dates or a filter are not valid, or more traces match than one call returns: 50,000, or 500 with `include_content=True`. The function never returns a partial result. Narrow the dates or add filters.
+- **RuntimeError**: There were too many calls in one minute, or the request failed.
+
+### Example
+```python
+traces = pp.ai_traces('2026-01-01', '2026-01-31')
+cost_by_user = traces.groupby('user_full_name')['total_tokens_price'].sum()
+
+# What was asked on one day, by one user
+chats = pp.ai_traces('2026-01-15', '2026-01-15', include_content=True, user_id='0b0f8a52-6c1e-4a57-9d0e-3c1f6f1f2a10')
+```
+
+:::caution
+A node that calls this function runs with the permissions of whoever opens the application. In a scheduled task or a shared link, that is the user set as executor: anyone who can see the result of the node sees what that executor is allowed to read.
+:::
+
 ## decrypt_sqlite_database
 
 decrypt_sqlite_database(encrypted_db_path, decrypted_db_path, password, remove_encrypted_db_when_done=False, sqlite_cipher_mode=ENCRYPTED_SQLITE_CIPHER_MODE, sqlite_kdf_iter=ENCRYPTED_SQLITE_KDF_ITER)
