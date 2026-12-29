@@ -10,6 +10,13 @@ All notable changes to Pyplan will be documented in this page:
 
 ## Version 3.24
 
+### Version 3.24.12 - 2026-12-29
+- Updates
+  - Enhance error reporting by including node definitions and specific error lines in recent errors sent to Pyplan Support.
+- Fixed Issues
+  - **Fixed an issue where adding a row to a form filtered by a date column resulted in only the new row being visible.**
+  - Minor fixes.
+
 ### Version 3.24.11 - 2026-12-28
 - Updates
   - **Block editing of applications in Teams for the Creator with Public Read-only Apps role.**
