@@ -1221,6 +1221,8 @@ With `include_content=True` it adds:
 
 Long texts are cut and end with `… [truncated]`.
 
+Traces are kept for a limited time, and what was said in them for a shorter time. Older traces come with `question`, `answer` and `tools` empty.
+
 ### Raises
 - **PermissionError**: The user of the session does not have the **View AI traces** permission.
 - **ValueError**: The dates or a filter are not valid, or more traces match than one call returns: 50,000, or 500 with `include_content=True`. The function never returns a partial result. Narrow the dates or add filters.
