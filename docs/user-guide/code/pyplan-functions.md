@@ -1211,12 +1211,12 @@ The user of the session needs the **View AI traces** permission. The company is 
     - `agent_code`, `workflow_name`, `provider`, `model`
     - `input_tokens`, `output_tokens`, `total_tokens`, `cached_tokens`, `reasoning_tokens`
     - `input_tokens_price`, `output_tokens_price`, `cached_tokens_price`, `total_tokens_price` (in USD), `pricing_source`, `billing_attribution`
-    - `tools_count`, `app_uri`, `app_version`
+    - `tools_count` (the number of different tools used; to count calls, use the length of `tools`), `app_uri`, `app_version`
 
 With `include_content=True` it adds:
 - `session_title`: the title of the chat.
 - `question`: the message the user sent in that run.
-- `answer`: the final reply of the agent. Empty if the run stopped or failed before answering.
+- `answer`: the final reply of the agent. Empty if the run stopped or failed before answering, and when it ended by asking the user a question (that question is in `tools`).
 - `tools`: a list with the `tool`, `input`, `output`, `error` and `duration_seconds` of each tool the agent called.
 
 Long texts are cut and end with `… [truncated]`.
