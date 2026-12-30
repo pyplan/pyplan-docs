@@ -124,6 +124,7 @@ A table of the standard library offers, with no code from the author:
 - **Drilldown** — click a row label (or a column heading) and choose **Drilldown by** a dimension to open its detail; click again to close it.
 - **Levels** — click a dimension's name to show it by levels (for a date: year, quarter and month) and choose how levels roll up (sum, average, maximum, minimum or count).
 - **Layout** — the layout button beside the table's title opens a panel to drag fields between rows, columns and values, change each value's aggregation and turn subtotals on or off. In a table that lists its rows (nothing in values), the pin beside each column freezes the columns up to that one, so they stay in view while the rest scroll; in a summary the row labels are frozen on their own. Changes apply at once or, with live update off, when you apply them.
+- **Filter by any dimension** — the same panel lists every dimension of the data, and the funnel beside each one filters by its members even when the dimension is not in the table (those are marked **Not in table**). The table's values are recalculated with only the members you pick, so you don't need to add the dimension to the view. The number on the layout button shows how many of these filters are active, and **Clear filters** removes them all.
 - **Read grouped rows while scrolling** — with several fields in rows, a group's label is written once, on its first row. Once that row scrolls out of sight, the first row in view shows, a shade lighter, the label of every group it belongs to, so each dimension's value stays readable whatever the scroll.
 - **Pick cells** like in a spreadsheet — click, drag, Shift + click, arrows, Ctrl/⌘ + A. The footer shows the sum, average and count of the picked cells; right-click it to add others (minimum, maximum…).
 - **Copy** — Ctrl/⌘ + C copies the picked cells, ready to paste into Excel. The right-click menu also copies them as shown, with headings, or the whole table.
@@ -170,7 +171,7 @@ On the page, the table loads itself as a widget, named by its container's `data-
 </script>
 ```
 
-`HtmlTable` accepts a pandas or polars DataFrame or an xarray DataArray. Its main arguments:
+`HtmlTable` accepts a pandas or polars DataFrame or an xarray DataArray. Pass the data with all the dimensions readers may need, without grouping it first: the layout panel can only offer and filter by the fields it receives. Its main arguments:
 
 | Argument | Meaning |
 |---|---|
@@ -185,7 +186,7 @@ On the page, the table loads itself as a widget, named by its container's `data-
 | `merge_repeated` | `False` writes a label on every row instead of once per group. While it is on (the default, except on a table edited row by row), the label of each group stays visible on the first row in view as the table scrolls. |
 | `drilldown`, `hierarchies`, `filterable`, `selectable` | Turn on or restrict drilldown, levels, column filters and row picking. For an index with a hierarchy map, `hierarchies=self.index_hierarchies('products')` takes its levels from the model. |
 | `frozen`, `frozen_rows`, `page_size` | Frozen columns or rows, and rows per page. |
-| `configurable`, `cell_selection`, `cell_stats`, `excel` | Turn off the layout panel, cell picking, the footer statistics or the Excel button. |
+| `configurable`, `cell_selection`, `cell_stats`, `excel` | Turn off the layout panel (with its filters), cell picking, the footer statistics or the Excel button. |
 | `edit`, `menu` | Make the table editable, and its right-click menu. See [Forms and Editing Data](./html-interface-editing-data.md). |
 
 `pyplan.ui.table(element, options)` accepts, among others, `pageSize`, `height`, `select` (`'single'` or `'multi'`) with `onSelect`, `onRowClick(row)` to open a detail, `render` to draw a cell yourself, `exportable: false` and `persist: false`. Its handle has `reload()`, `state()`, `selection()` and `select(ids)`.
